@@ -1,0 +1,34 @@
+-- Use database
+USE internship;
+
+-- Show all data
+SELECT *
+FROM retail_sales_dataset;
+
+-- Filtering example
+SELECT *
+FROM retail_sales_dataset
+WHERE 'Product Category' LIKE '%Electronics%';
+
+-- Sorting by highest total amount
+SELECT *
+FROM retail_sales_dataset
+ORDER BY 'Total Amount' DESC;
+
+-- Total sales by product category
+SELECT 'Product Category', SUM('Total Amount') AS Total_Sales
+FROM retail_sales_dataset
+GROUP BY 'Product Category';
+
+-- Categories with total sales greater than 100
+SELECT 'Product Category', SUM('Total Amount') AS Total_Sales
+FROM retail_sales_dataset
+GROUP BY 'Product Category'
+HAVING SUM('Total Amount') > 100;
+
+-- Top 5 customers by spending
+SELECT Customer_ID, SUM('Total Amount') AS Total_Spent
+FROM retail_sales_dataset
+GROUP BY Customer_ID
+ORDER BY Total_Spent DESC
+LIMIT 5;
